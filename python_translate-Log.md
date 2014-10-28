@@ -1,0 +1,81 @@
+### 2014-10-3
+* started to seriously plan my attack on this project
+* most of it is living on the whiteboard right now but I should put it into a document (or here) at some point
+* main idea is to use what I can from the repository in the structure I have laid out so far, build/translate everything else I need, put it all into Python and (best case scenario) make it object oriented
+* an important thing that I need to keep in mind is having the ability to cope with new versions of CASA and swapping in and out of CASA guides baked into the structuring
+    * less periodic things can be more or less left to changing code but that type of stuff NEEDS to be well documented so it's an easy procedure to just plug through
+* the first major step will be to put together the class that makes up the lowest level (or single benchmark on a single machine)
+* the first step of THAT will be to translate the portion of
+   benchmark.sh that acquires the data into Python
+    * I also need to think about how to structure this little part: will it be a method of a class, just a function (hopefully not), some kind of class all it's own (I don't expect it)...
+    * I haven't thought about things at this granularity yet
+* I might want to factor out the time.time and time.clock bracketing junk I have to do a bit in benchmark.py
+* I want to make this whole thing run independently of where you start CASA from. So have a working directory or something specified when you start it up but not need it to be the current directory.
+* I started writing a benchmark class in /lustre/naasc/nbrunett/bench_code_devel/python_translations/benchmark.py
+    * so far I wrote a constructor (__init__) and have mostly ironed out two public methods (benchmark::downloadData and benchmark::extractData)
+    *pretty much completed the translation of the extractionTest function from benchmark.sh of the old repo
+* where I am leaving this off is that I do not know if I should have that bit about removing preexisting data (the execution directory)
+    * at the least I don't really know if it should go in the benchmark::extractData method maybe it can be it's own method so it can be smarter without muddying up the other methods or maybe it belongs in the benchmark::downloadData method
+* and right before I left I realized the /usr/bin/time -v command that is used in benchmark.sh 3 vital times is much more comprehensive than I first realized thus making my silly little Python attempt a piece of junk in comparison
+    * this time thing NEEDS to be addressed
+
+### 2014-10-4
+* I am resolving to make the new code as portable as possible (within the confines of the standard Python install with CASA)
+    * e.g. using shutil.rmtree('/my/dir') rather than os.system('rm -rf /my/dir')
+    * then again I like wget... (tough decisions)
+* decided to do a check in benchmark::__init__ for a previous run directory and then made a benchmark::removePreviousRun method
+    *this will push the decision to get rid of it upstream so that I can have a parameter or something for the user to enter if they want to get rid of that directory
+    * not sure yet how this will fit into my wanting to make the whole package independent of what directory it is run from
+* I think this marks the completion of translating the extractionTest function from benchmark.sh of the old repo
+* next step is to test what I have so far on some small .tgz file I can download
+
+### 2014-10-7
+* I need to figure out the public and private stuff for Python classes
+
+### 2014-10-14
+* tested methods and attributes for benchmark class pretty well
+* I think everything is good so far
+* Next I will work on how to run the pre-existing script extractor
+* so far I have made a method to run the script extractor in the benchmark class
+    * I think I want to split that up into a calibration script extraction and imaging extraction, probably just with an argument to that method
+    * that will let the benchmark be just dedicated to calibration, imaging or still do both
+* also added a method benchmark::makeExtractOpts to make the options object that needs to get fed into extractCASAscript.main
+    * I want to make that a private method
+    * best case would be to avoid having to do that options stuff at all but I don't know if I'd be able to get around it
+* tested benchmark::runScriptExtractor and it worked
+* also added workDir, calibrationURL and imagingURL input arguments to benchmark::__init__
+* before writing anymore code I should seriously figure out how I want to put this into GitHub
+
+### 2014-10-15
+* made a python_translate branch from the original Git repository
+* put benchmark.py in the repo
+* updated the associated README to mention the files used in the translation
+* once I get all the base functionality into the benchmark class I want to begin adding the additional functionality and cementing the overall architecture before moving on to the level of multiple benchmarks
+    * this should include fleshing out directories and file references
+    * cleaning up the code
+    * making sure all the functionality in the old version is appropriately included in this version
+    * adding proper help documentation to the class and methods
+    * setting methods and attributes to public and private appropriately
+    * generally dealing with whatever notes I have sitting around in the code as comments
+* got the runGuideScript method into benchmark class
+* this needs to be tested
+* I'm not sure about the .summary file thing going up one directory yet
+* also not sure about keeping this notes file around
+* I think when I get the base stuff tested I should read through here before moving on to the stuff I mentioned on this day above
+
+### 2014-10-16
+* implemented standardized directory structure (at least I think I got all the places it needed to be used
+* added writeOutFile method to benchmark class
+* fiddled with the attributes a bit
+* I'm not sure how to incorporate the ../benchmark.summary file into the structure I've started to use
+    * I'm not even entirely certain how it worked in the old version, especially since the only testing with the benchmark I've done crashes before it gets there when exiting CASA :P
+
+### 2014-10-28
+* started testing the benchmark class methods
+* everything worked up to the point where I wanted to run the actual CASA guide script (crashed because it ran into using F instead of False)
+* did some investigating and found that you can pass globals into execfile so I now grab the CASA globals outside of benchmark, pass it through into the exefile calls for the CASA guide scripts and then execfile knows about all the oddities of the CASA environment
+* I've decided that I should probably be raising exceptions whenever something isn't right (required argument not included) which will replace all of the print, return pairs
+    * the only thing is I lose my reporting convention which gives the class and method that the problem is coming from
+* I would feel better I think if I could go through each method of the benchmark class and do testing on it individually (or at least as individual as possible) and try all the conditionals out
+    * then once I'm satisfied with things I want it to keep a record somehow of things that have been tested which can be updated as new things are added to remind myself to go in a retest/test the new stuff
+    *this could even be some comments in each method that describe when I last tested things or more specifically what I tested
