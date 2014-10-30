@@ -1,4 +1,4 @@
-### 2014-10-3
+##### 2014-10-3
 * started to seriously plan my attack on this project
 * most of it is living on the whiteboard right now but I should put it into a document (or here) at some point
 * main idea is to use what I can from the repository in the structure I have laid out so far, build/translate everything else I need, put it all into Python and (best case scenario) make it object oriented
@@ -19,7 +19,7 @@
 * and right before I left I realized the /usr/bin/time -v command that is used in benchmark.sh 3 vital times is much more comprehensive than I first realized thus making my silly little Python attempt a piece of junk in comparison
     * this time thing NEEDS to be addressed
 
-### 2014-10-4
+##### 2014-10-4
 * I am resolving to make the new code as portable as possible (within the confines of the standard Python install with CASA)
     * e.g. using shutil.rmtree('/my/dir') rather than os.system('rm -rf /my/dir')
     * then again I like wget... (tough decisions)
@@ -29,10 +29,10 @@
 * I think this marks the completion of translating the extractionTest function from benchmark.sh of the old repo
 * next step is to test what I have so far on some small .tgz file I can download
 
-### 2014-10-7
+##### 2014-10-7
 * I need to figure out the public and private stuff for Python classes
 
-### 2014-10-14
+##### 2014-10-14
 * tested methods and attributes for benchmark class pretty well
 * I think everything is good so far
 * Next I will work on how to run the pre-existing script extractor
@@ -46,7 +46,7 @@
 * also added workDir, calibrationURL and imagingURL input arguments to benchmark::__init__
 * before writing anymore code I should seriously figure out how I want to put this into GitHub
 
-### 2014-10-15
+##### 2014-10-15
 * made a python_translate branch from the original Git repository
 * put benchmark.py in the repo
 * updated the associated README to mention the files used in the translation
@@ -63,14 +63,14 @@
 * also not sure about keeping this notes file around
 * I think when I get the base stuff tested I should read through here before moving on to the stuff I mentioned on this day above
 
-### 2014-10-16
+##### 2014-10-16
 * implemented standardized directory structure (at least I think I got all the places it needed to be used
 * added writeOutFile method to benchmark class
 * fiddled with the attributes a bit
 * I'm not sure how to incorporate the ../benchmark.summary file into the structure I've started to use
     * I'm not even entirely certain how it worked in the old version, especially since the only testing with the benchmark I've done crashes before it gets there when exiting CASA :P
 
-### 2014-10-28
+##### 2014-10-28
 * started testing the benchmark class methods
 * everything worked up to the point where I wanted to run the actual CASA guide script (crashed because it ran into using F instead of False)
 * did some investigating and found that you can pass globals into execfile so I now grab the CASA globals outside of benchmark, pass it through into the exefile calls for the CASA guide scripts and then execfile knows about all the oddities of the CASA environment
@@ -79,3 +79,8 @@
 * I would feel better I think if I could go through each method of the benchmark class and do testing on it individually (or at least as individual as possible) and try all the conditionals out
     * then once I'm satisfied with things I want it to keep a record somehow of things that have been tested which can be updated as new things are added to remind myself to go in a retest/test the new stuff
     *this could even be some comments in each method that describe when I last tested things or more specifically what I tested
+
+##### 2014-10-29
+* more testing and debugging trying to get a benchmarking script to run
+* I'm wondering that since I pass the CASA globals into the benchmark class if I need to have all those task imports in the benchmark file
+* benchmark ran through successfully (at least there were no crashes)
