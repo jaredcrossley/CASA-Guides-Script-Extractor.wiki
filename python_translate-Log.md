@@ -84,3 +84,32 @@
 * more testing and debugging trying to get a benchmarking script to run
 * I'm wondering that since I pass the CASA globals into the benchmark class if I need to have all those task imports in the benchmark file
 * benchmark ran through successfully (at least there were no crashes)
+
+##### 2014-10-30
+* trying a benchmark run without all the CASA task import stuff in the benchmark.py file
+* it worked so I have removed all this importing:
+
+>     from taskinit import *
+>     import casadef
+>     from listobs_cli import listobs_cli as listobs
+>     from gencal_cli import gencal_cli as gencal
+>     from wvrgcal_cli import wvrgcal_cli as wvrgcal
+>     from flagdata_cli import flagdata_cli as flagdata
+>     from flagmanager_cli import flagmanager_cli as flagmanager
+>     from applycal_cli import applycal_cli as applycal
+>     from split_cli import split_cli as split
+>     from concat_cli import concat_cli as concat
+>     from fixplanets_cli import fixplanets_cli as fixplanets
+>     from gaincal_cli import gaincal_cli as gaincal
+>     from plotcal_cli import plotcal_cli as plotcal
+>     from bandpass_cli import bandpass_cli as bandpass
+>     from setjy_cli import setjy_cli as setjy
+>     from fluxscale_cli import fluxscale_cli as fluxscale
+>     from delmod_cli import delmod_cli as delmod
+>     from imview_cli import imview_cli as imview
+>     from clean_cli import clean_cli as clean
+* started adding standard Python style documentation for benchmark class attributes
+
+##### 2014-11-7
+* finished attribute and method documentation for benchmark class
+* added standard Python style documentation for each method in benchmark class
