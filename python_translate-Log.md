@@ -113,3 +113,6 @@
 ##### 2014-11-7
 * finished attribute and method documentation for benchmark class
 * added standard Python style documentation for each method in benchmark class
+* changed print and return pairs for missing values etc. to raising exceptions
+* decided to keep fullFuncName stuff for when a method simply prints something e.g. "Downloading data" so that I know where the message comes from
+* added indentation for fullFuncName messages that I tell to span more than one line
