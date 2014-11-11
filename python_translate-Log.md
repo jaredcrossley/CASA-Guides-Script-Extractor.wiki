@@ -12,7 +12,7 @@
 * I might want to factor out the time.time and time.clock bracketing junk I have to do a bit in benchmark.py
 * I want to make this whole thing run independently of where you start CASA from. So have a working directory or something specified when you start it up but not need it to be the current directory.
 * I started writing a benchmark class in /lustre/naasc/nbrunett/bench_code_devel/python_translations/benchmark.py
-    * so far I wrote a constructor (__init__) and have mostly ironed out two public methods (benchmark::downloadData and benchmark::extractData)
+    * so far I wrote a constructor (__ init __) and have mostly ironed out two public methods (benchmark::downloadData and benchmark::extractData)
     *pretty much completed the translation of the extractionTest function from benchmark.sh of the old repo
 * where I am leaving this off is that I do not know if I should have that bit about removing preexisting data (the execution directory)
     * at the least I don't really know if it should go in the benchmark::extractData method maybe it can be it's own method so it can be smarter without muddying up the other methods or maybe it belongs in the benchmark::downloadData method
@@ -23,7 +23,7 @@
 * I am resolving to make the new code as portable as possible (within the confines of the standard Python install with CASA)
     * e.g. using shutil.rmtree('/my/dir') rather than os.system('rm -rf /my/dir')
     * then again I like wget... (tough decisions)
-* decided to do a check in benchmark::__init__ for a previous run directory and then made a benchmark::removePreviousRun method
+* decided to do a check in benchmark::__ init __ for a previous run directory and then made a benchmark::removePreviousRun method
     *this will push the decision to get rid of it upstream so that I can have a parameter or something for the user to enter if they want to get rid of that directory
     * not sure yet how this will fit into my wanting to make the whole package independent of what directory it is run from
 * I think this marks the completion of translating the extractionTest function from benchmark.sh of the old repo
@@ -43,7 +43,7 @@
     * I want to make that a private method
     * best case would be to avoid having to do that options stuff at all but I don't know if I'd be able to get around it
 * tested benchmark::runScriptExtractor and it worked
-* also added workDir, calibrationURL and imagingURL input arguments to benchmark::__init__
+* also added workDir, calibrationURL and imagingURL input arguments to benchmark::__ init __
 * before writing anymore code I should seriously figure out how I want to put this into GitHub
 
 ##### 2014-10-15
@@ -118,6 +118,6 @@
 * added indentation for fullFuncName messages that I tell to span more than one line
 
 ##### 2014-11-11
-* did some cleaning in benchmark __init__ method
-* tested that __init__ made sure all attributes were defined once the object was instantiated
-* tested all the conditionals in __init__
+* did some cleaning in benchmark __ init __ method
+* tested that __ init __ made sure all attributes were defined once the object was instantiated
+* tested all the conditionals in __ init __
