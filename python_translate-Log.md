@@ -108,6 +108,7 @@
 >     from delmod_cli import delmod_cli as delmod
 >     from imview_cli import imview_cli as imview
 >     from clean_cli import clean_cli as clean
+
 * started adding standard Python style documentation for benchmark class attributes
 
 ##### 2014-11-7
@@ -121,3 +122,10 @@
 * did some cleaning in benchmark __ init __ method
 * tested that __ init __ made sure all attributes were defined once the object was instantiated
 * tested all the conditionals in __ init __
+
+##### 2014-11-26
+* tested conditionals in createDirTree
+* added a little to the createDirTree docstring
+* implement using the full function names in simple print statements
+* decided I really need to think carefully about this previousDir stuff
+* I think I'm happy with "in a vacuum" testing, finding other things will probably just have to happen as I run more "real" benchmarks as part of the devel process
