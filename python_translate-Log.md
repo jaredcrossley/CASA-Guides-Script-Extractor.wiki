@@ -129,3 +129,10 @@
 * implement using the full function names in simple print statements
 * decided I really need to think carefully about this previousDir stuff
 * I think I'm happy with "in a vacuum" testing, finding other things will probably just have to happen as I run more "real" benchmarks as part of the devel process
+
+##### 2014-12-02
+* thinking about where parameter checking is done is important, especially as I make the machine class and I have methods that contain a bunch of keywords that are just passed right through to benchmark methods
+* that issue also makes me wonder if inheritance could help here
+    * maybe it's just a sign of too much infrastructure for the setup
+* started writing a machine class in machine.py
+* translated parameters.sh to parameters.py
