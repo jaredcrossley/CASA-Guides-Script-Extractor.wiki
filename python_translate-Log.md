@@ -136,3 +136,30 @@
     * maybe it's just a sign of too much infrastructure for the setup
 * started writing a machine class in machine.py
 * translated parameters.sh to parameters.py
+
+##### 2014-12-03
+* maybe some factoring of stuff out of the __ init __ methods would be a good idea
+    * have that method initialize all of the attributes so we can't get an error about something not being defined
+    * actually set/input/ask for the real values in dedicated methods like "setDataSets" etc.
+    * this could alleviate confusion about inputting a ton of keywords into methods like "runBenchmarks"
+* changed the benchmarks attribute of machine class to jobs which is a dict structured like so:
+
+>     jobs = {'dataSetName1': {'benchmarks': [<instance1>,
+>                                             <instance2>,
+>                                             <instance3>],
+>                              'nIters': int,
+>                              'skipDownload': bool}
+>             'dataSetName2': {'benchmarks': [<instance1>,
+>                                             <instance2>],
+>                              'nIters': int,
+>                              'skipDownload': bool}
+>             .
+>             .
+>             .
+>            }
+
+* had to put "x" at the start of a couple variable names in parameters.py since Python does not allow variable names to start with a number
+* also had to move some comments away from line continuation characters (i.e. could have "None, \ #comment after line continuation is bad")
+* got the __ init __ method for the machine class to work with at least one setup
+* worked on getting runBenchmarks method working with parameters.py
+* added check to __ init __ method of machine to make sure given data set names match what is available in parameters.py
