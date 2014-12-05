@@ -163,3 +163,27 @@
 * got the __ init __ method for the machine class to work with at least one setup
 * worked on getting runBenchmarks method working with parameters.py
 * added check to __ init __ method of machine to make sure given data set names match what is available in parameters.py
+
+##### 2014-12-04
+* put scriptDir back into __ init __ for benchmark class because it's needed if the benchmark class is used on its own without machine
+* removed unnecessary else statements after raise statements that check the validity of parameters in benchmark.py. e.g.
+
+>     if calibrationURL == '':
+>         raise ValueError('URL to calibration CASA guide must be given.')
+>     else:
+>         self.calibrationURL = calibrationURL
+
+* fixed "indent" variables used for printing to include two extra spaces for the ": " that is appended to fullFuncName in benchmark.py and machine.py
+* ran a test_benchmark_curr_dir.py to generate the directory tree and log files associated with a benchmark run
+    * doing this so I can get a handle on what those files should be named, where they should go and how the machine class will work with the log files
+* realized that some of my log files were getting overwritten because of the way I was assigning CASAglobals = globals() in my testing script
+* started running another benchmark test to see if the logs come out correctly if I use CASAglobals = copy.copy(globals())
+* I also am noticing that it really looks like redirecting stdout is not working properly in benchmark::runGuideScript
+
+#####2014-12-05
+* solved the log files being overwritten problem in benchmark::runGuideScript
+    * the self.CASAglobals dictionary was being modifed in the calibration script so when it got passed to the imaging script with execfile, some of the variable names were colliding and making dumb things happen
+    * fixed it by checking the dict after calibration script for things added and "pop"ping them off
+* gave up on the commented file stuff in benchmark::runGuideScript since it really just looked like it was a really complicated way of copying the .summary file up (../) one directory
+* did some testing for getting all output to be redirected to where I want by setting sys.stdout but it looks like some tasks (plotcal, clean, ...) just ignore sys.stdout
+* setup casalog output to be sent to .py.log files for calibration and imaging respectively
