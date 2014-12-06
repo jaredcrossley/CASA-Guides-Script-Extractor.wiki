@@ -187,3 +187,11 @@
 * gave up on the commented file stuff in benchmark::runGuideScript since it really just looked like it was a really complicated way of copying the .summary file up (../) one directory
 * did some testing for getting all output to be redirected to where I want by setting sys.stdout but it looks like some tasks (plotcal, clean, ...) just ignore sys.stdout
 * setup casalog output to be sent to .py.log files for calibration and imaging respectively
+* decided on the "pertinent" log files I want to copy over to all_logs/ directory (.benchmark.txt and .benchmark.txt.summary) and implemented necessary copies
+* ran a benchmark test with final set of log file operations in place just to make sure everything lands where it should and has appropriate names
+* realized yet again that the scriptDir situation is not as it needs to be
+* ran a machine test with two iterations of NGC and it worked!
+* added makeReport function to machine.py for pulling out total times from .summary files and doing the calculations for making a row like Anand's last benchmark report
+* kicked off Antenna running 3 times in a row on multivac64 with a super rudimentary use of makeReport at the end
+    * worst case something new breaks and I learn that something needs debugging for a new data set
+    * best case it works perfectly, I get my Antennae benchmarking done for Mark and I create a fallback example that I got everything done for my week deadline
