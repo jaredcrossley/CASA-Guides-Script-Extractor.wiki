@@ -195,3 +195,15 @@
 * kicked off Antenna running 3 times in a row on multivac64 with a super rudimentary use of makeReport at the end
     * worst case something new breaks and I learn that something needs debugging for a new data set
     * best case it works perfectly, I get my Antennae benchmarking done for Mark and I create a fallback example that I got everything done for my week deadline
+
+##### 2014-12-06
+* the big Antennae run crashed with "HTTPError: HTTP Error 500: Internal Server Error" while trying to extract the script from the web on the third execution (of course)
+    * I might want to try putting in a try statement that will check try extracting the script like 3 times, with 10 seconds or 1 minute delay between, and then if still no good move on, or exit, more gracefully
+* added some conditioning in machine::runBenchmarks around benchmark.runScriptExtractor to try only extracting the scripts once so there are less attempts to use a potentially unreliable URL
+* added useOtherBmarkScripts to benchmark class
+* ran a two iteration benchmark of NGC to test benchmark::useOtherBmarkScripts logic, my change of variables in machine::runBenchmarks (b) and hopefully the machine.makeReport usage at the end of test_machine_curr_dir.py
+* created benchmark::runextractCASAscript where I factored out the call to extractCASAscript.main and put in some try logic for retrying the script URL 3 times after waiting 30 seconds
+* renamed benchmark::runScriptExtractor to benchmark::doScriptExtraction
+* added some conditionals for the script extraction not working so the script attributes aren't filled out and the status attribute is set to failure
+    * tested this and it seems to work (at least when the URL isn't being a problem things seem to work properly)
+    * added logic to machine::benchmarks that checks if script extraction worked and moves on to the next iteration if it didn't rather than plowing into trying to run the scripts
