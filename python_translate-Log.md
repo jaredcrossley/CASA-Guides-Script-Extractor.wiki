@@ -202,8 +202,16 @@
 * added some conditioning in machine::runBenchmarks around benchmark.runScriptExtractor to try only extracting the scripts once so there are less attempts to use a potentially unreliable URL
 * added useOtherBmarkScripts to benchmark class
 * ran a two iteration benchmark of NGC to test benchmark::useOtherBmarkScripts logic, my change of variables in machine::runBenchmarks (b) and hopefully the machine.makeReport usage at the end of test_machine_curr_dir.py
+    * I got it to work! (after a little tweaking)
 * created benchmark::runextractCASAscript where I factored out the call to extractCASAscript.main and put in some try logic for retrying the script URL 3 times after waiting 30 seconds
 * renamed benchmark::runScriptExtractor to benchmark::doScriptExtraction
 * added some conditionals for the script extraction not working so the script attributes aren't filled out and the status attribute is set to failure
     * tested this and it seems to work (at least when the URL isn't being a problem things seem to work properly)
     * added logic to machine::benchmarks that checks if script extraction worked and moves on to the next iteration if it didn't rather than plowing into trying to run the scripts
+* started off a run on multivac64 for a single run of Antennae and 3 iterations of NGC all in a single machine instance (1st real test of multiple data sets like this)
+    * I did one of Antennae because I actually have 2 perfectly good benchmarks last night before I hit that HTTPError and then doing 3 of NGC will be a good start for that data set
+* thought of eventually adding some functions to parameters.py
+    * adding an entirely new parameter dictionary
+    * modifying values in a pre-existing parameter dictionary
+* I need to rethink the attributes lists in the class docstrings since they are somewhat redudant with the parameters lists. I do like to have a complete record of the class attributes though... :/
+* cleaned up documentation and comments in both machine.py and benchmark.py
