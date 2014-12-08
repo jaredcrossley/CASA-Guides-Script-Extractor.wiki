@@ -210,6 +210,7 @@
     * added logic to machine::benchmarks that checks if script extraction worked and moves on to the next iteration if it didn't rather than plowing into trying to run the scripts
 * started off a run on multivac64 for a single run of Antennae and 3 iterations of NGC all in a single machine instance (1st real test of multiple data sets like this)
     * I did one of Antennae because I actually have 2 perfectly good benchmarks last night before I hit that HTTPError and then doing 3 of NGC will be a good start for that data set
+    * it worked!
 * thought of eventually adding some functions to parameters.py
     * adding an entirely new parameter dictionary
     * modifying values in a pre-existing parameter dictionary
