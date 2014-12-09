@@ -216,3 +216,15 @@
     * modifying values in a pre-existing parameter dictionary
 * I need to rethink the attributes lists in the class docstrings since they are somewhat redudant with the parameters lists. I do like to have a complete record of the class attributes though... :/
 * cleaned up documentation and comments in both machine.py and benchmark.py
+
+##### 2014-12-09
+* removed outString attribute from benchmark class
+* renamed benchmark::writeOutFile to benchmark::writeToOutFile
+* each time the outString variable was populated I now make an internal call to benchmark::writeToOutFile
+    * this means external calls to that method are not needed anymore
+    * got rid of the call to writeOutFile in machine::runBenchmarks
+* removed previousDir attribute from benchmark class
+* added removeCurrentRedDir method to benchmark class
+* added call to benchmark::removeCurrentRedDir in machine::runBenchmarks
+    * added cleanUp keyword argument to machine::runBenchmarks to determine if benchmark::removeCurrentRedDir is executed after the scripts are run
+* added docstring to machine::runBenchmarks
