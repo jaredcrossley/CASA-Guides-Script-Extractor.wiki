@@ -237,3 +237,21 @@
 * changed the data set directory naming in machine to be the data set name plus '-' + hostname
     * kicked off a big job on multivac64 for 3 iterations of NGC and Antennae to test that name change
     * it worked
+
+##### 2014-12-11
+* added 2012.1.00912.S for CASA 4.2 to parameters.py
+    * testing with 3 more iterations on multivac64
+    * it worked!
+* added some info about updating parameters.py to README
+* fixed a bug in extractCASAscript.listCASATasks that cut two characters off end of task names that were in parentheses or brackets instead of just one
+* updated all of the old casa_tasks dicts (except for 3.3 because we don't have that installed)
+    * added a 4.2 dict for casa_tasks
+* added this line to benchmark::__ init __ that makes sure the casa_tasks list in extractCASAscript is filled with the current version of CASA:
+
+>     extractCASAscript.casa_tasks = extractCASAscript.listCASATasks()
+
+* added info about not needing to update the casa_tasks list in extractCASAscript to the README
+* generalized benchmark::runGuideScript and added stage parameter to determine which script (calibration or imaging) should be executed
+    * added new call with stage parameter to machine::runBenchmarks
+* generalized benchmark::doScriptExtraction and added stage parameter like above
+    * added new call with stage parameter to machine::runBenchmarks
