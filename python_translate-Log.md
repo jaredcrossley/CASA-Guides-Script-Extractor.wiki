@@ -228,3 +228,12 @@
 * added call to benchmark::removeCurrentRedDir in machine::runBenchmarks
     * added cleanUp keyword argument to machine::runBenchmarks to determine if benchmark::removeCurrentRedDir is executed after the scripts are run
 * added docstring to machine::runBenchmarks
+
+##### 2014-12-10
+* changed removeCurrentRedDir to emptyCurrentRedDir in benchmark class
+    * made it so everything in that directory is removed except for the calibration and imaging scripts
+    * changed the name of that method call in machine::runBenchmarks
+* changed currentWorkDir in benchmark to be YYYY_MMM_DDTHH_MM_SS-benchmark instead of ending with the hostname
+* changed the data set directory naming in machine to be the data set name plus '-' + hostname
+    * kicked off a big job on multivac64 for 3 iterations of NGC and Antennae to test that name change
+    * it worked
