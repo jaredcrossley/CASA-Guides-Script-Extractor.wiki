@@ -255,6 +255,7 @@
     * added new call with stage parameter to machine::runBenchmarks
 * generalized benchmark::doScriptExtraction and added stage parameter like above
     * added new call with stage parameter to machine::runBenchmarks
+
 ###### later on
 * fixed a couple missing parentheses in benchmark.py
 * changed the extractLog open calls from 'w' to 'a' since making it general would mean that file would get overwritten if >= 2 scripts are extracted
