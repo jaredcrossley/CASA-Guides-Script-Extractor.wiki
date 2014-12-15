@@ -255,3 +255,22 @@
     * added new call with stage parameter to machine::runBenchmarks
 * generalized benchmark::doScriptExtraction and added stage parameter like above
     * added new call with stage parameter to machine::runBenchmarks
+###### later on
+* fixed a couple missing parentheses in benchmark.py
+* changed the extractLog open calls from 'w' to 'a' since making it general would mean that file would get overwritten if >= 2 scripts are extracted
+* added listTasksOut attribute to benchmark class to hold the couple of lines output by extractCASAscript.listCASAtasks
+    * these lines are the report of what tasks are in the module but not CASA and vice versa
+    * added a couple lines to benchmark::doExtractScript that write those lines to extractLog, but only if it is the first time a script is being extracted
+    * this will make sure the info is only reported once and right at the top of the log
+    * will probably always be two empty sets but if they ever aren't empty that would signify an issue likely
+* changed script names for 2012.1.00912.S on disk and in parameters.py
+* tried removing CASAglobals attribute from benchmark class
+    * added CASAglobals keyword to runGuideScript method
+    * removed stuff about removing newly added variables from CASAglobals dict
+    * this didn't work, still need to remove things added
+    * ran a single iteration test of 2012.1.00912.S to see if this worked, I can just delete my local repo and re-clone the remote one if this totally borks things up
+    * maybe what I should do is send in CASAglobals into machine normally but feed a copy.copy version into runGuideScript
+    * kicked off a test of this
+    * this worked but I'm not sure this is how I want things setup
+    * made it so globals() is just passed into machine and then into benchmark::runGuideScript but that method removes anything new added during running the scripts
+    * that worked, I'm commiting it
