@@ -275,3 +275,9 @@
     * this worked but I'm not sure this is how I want things setup
     * made it so globals() is just passed into machine and then into benchmark::runGuideScript but that method removes anything new added during running the scripts
     * that worked, I'm commiting it
+
+##### 2015-01-29
+* did some tweaking of benchmark.py to try to finish off making it possible to run either calibration or imaging alone (obviously in addition to the option of doing both)
+    * ran test of calibration alone on NGC3256 Band 3 (looks like it worked)
+    * ran test of imaging alone on NGC3256 Band 3 (looks like this worked too!)
+* also fixed some things in the docstrings (that's a constant process :P)
