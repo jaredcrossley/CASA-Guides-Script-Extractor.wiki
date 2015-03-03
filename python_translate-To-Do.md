@@ -1,5 +1,3 @@
-::from bencmark.py mostly::
-
 1. investigate this message: "WARNING: reading as string array because float array failed"
 1. the sharing and passing around of variables is really a mess between the benchmark and machine classes right now
 1. need to decide where scriptDir really needs to be, i found upon testing machine that things aren't actually setup to be running from a directory that isn't the actual scriptDir itself (d'oh)
