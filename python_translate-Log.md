@@ -281,3 +281,14 @@
     * ran test of calibration alone on NGC3256 Band 3 (looks like it worked)
     * ran test of imaging alone on NGC3256 Band 3 (looks like this worked too!)
 * also fixed some things in the docstrings (that's a constant process :P)
+
+##### 2015-03-06
+* tracked down the cause of the "WARNING: reading arrays as strings..." message
+    * readcol.py starts by assuming the input rows are all floats and since our usage always includes a string to start then it gives that warning before switching to treating it as a float
+    * I added verbose=False to the readcol call in casa_call.py which simply turns off the print statement for that message
+    * not the best because the verbose setting prints messages when things could be potentially wrong but until Adam Ginsburg gets around to making that smarter I don't want that ambiguous message floating around in my results
+* worked more on intercepting all CASA output to the terminal and redirecting it to text files
+    * I think I have something that may work (has worked on the NGC 3256 calibration so far)
+    * the method needs some fine-tuning and to be applied to the rest of the places where it's needed so I haven't committed anything yet
+    * I hope to giv more details later when I get it the way I like and finally commit things
+    * for the record, the method I am using came from the pytest module
