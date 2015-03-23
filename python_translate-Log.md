@@ -292,3 +292,11 @@
     * the method needs some fine-tuning and to be applied to the rest of the places where it's needed so I haven't committed anything yet
     * I hope to giv more details later when I get it the way I like and finally commit things
     * for the record, the method I am using came from the pytest module
+
+##### 2015-03-23
+* setup the pytest terminal redirect workaround in the other areas where it is needed in benchmark.py
+* tested once more with the latest changes
+* committed those changes
+* added a bunch of stuff to benchmark.py, machine.py and parameters.py to handle having uncalibrated and calibrated data paths and URLs
+* kicked off a machine test for those changes (trying to tackle the idea of having conditionals for which stage to run on each data set at the machine class level)
+* I haven't committed anything for this yet since I want to deal with any problems (expecting mainly typos) that pop up from running the test
