@@ -3,9 +3,17 @@
 1. **[done]** can I find a way to intercept all stdout stuff so that I can keep the terminal clean?
     * found a way to manipulate the stdout and stderr, C-level, file descriptors so whatever is set in CASA is irrelevant
 1. the sharing and passing around of variables is really a mess between the benchmark and machine classes right now
-1. need to decide where scriptDir really needs to be, i found upon testing machine that things aren't actually setup to be running from a directory that isn't the actual scriptDir itself (d'oh)
-1. need condition for only extracting and running calibration or imaging
-1. need to make real decision on what outFile should be in runBenchmarks
+    * this should probably be down-prioritized for later, after more of the overall structure is in place so I can get a handle on what each part should do on its own and when combined
+    * Looks like scriptDir should not be in either machine or benchmark classes but in the top-most wrapper script that I create for running everything. This is because if someone is using either class then they have Python pointed at the directory that holds the source code, and if that directory does not contain the entire package that is their problem.
+    * I think CASAglobals will depend on how the subprocess breakdown works when I construct the level above the machine class.
+1. **[done]** need to decide where scriptDir really needs to be, i found upon testing machine that things aren't actually setup to be running from a directory that isn't the actual scriptDir itself (d'oh)
+    * I don't understand what I meant when I originally wrote this haha Things seem to be working correctly when running CASA from a directory that is not the scriptDir and even specifying a workDir that is not the directory CASA was launched in.
+1. need condition in machine class for only extracting and running calibration or imaging
+    * can hack the dataSets input to machine initialization so that you can run different "batches" of cal, im or both
+        * since the elements of dataSets aren't checked for uniqueness you could put the same data set more than once, then have the corresponding nIters, skipDownloads and stages value
+        * e.g. dataSets = ['antennae', 'antennae', 'antennae'], nIters = [2, 3, 5], skipDownloads = [False, False, False], stages = ['cal', 'im', 'both'] would run the antenna calibration 2x, imaging 3x and both 5x
+    * **should include hack in documentation somewhere**
+1. need to make real decision on what outFile should be in machine.runBenchmarks
 1. could shorten up lines that use the jobs dict by defining variables local to the particular method for the parts needed e.g. look under runBenchmarks in the for loop that actually runs the benchmarks
 1. need to include check for trying to use dataURL when it is set to None in the parameters dictionary
 1. need to check that running version of CASA matches the data set name given
