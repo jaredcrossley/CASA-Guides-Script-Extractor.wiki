@@ -1,6 +1,7 @@
 1. **[done]** investigate this message: "WARNING: reading as string array because float array failed"
     * had to do with readcol.py assuming row inputs to numpy.asarray were of type float when our usage always includes a string
-1. can I find a way to intercept all stdout stuff so that I can keep the terminal clean?
+1. **[done]** can I find a way to intercept all stdout stuff so that I can keep the terminal clean?
+    * found a way to manipulate the stdout and stderr, C-level, file descriptors so whatever is set in CASA is irrelevant
 1. the sharing and passing around of variables is really a mess between the benchmark and machine classes right now
 1. need to decide where scriptDir really needs to be, i found upon testing machine that things aren't actually setup to be running from a directory that isn't the actual scriptDir itself (d'oh)
 1. need condition for only extracting and running calibration or imaging
