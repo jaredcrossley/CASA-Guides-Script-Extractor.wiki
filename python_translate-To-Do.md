@@ -31,3 +31,4 @@
 1. figure out what classes should be included in single files (essentially how everything should be set up as an actual Python module)
 1. figure out how to make download and setup easy for people starting benchmarking
 1. how could updating parameters.py be automated or made easier for humans?
+1. get to the bottom of the listCASATasks stuff where it prints out the modules that are not in the script but are in the running version of CASA (does it matter that the script internal variable does not match the running CASA tasklist since I automatically update the internal variable? maybe update extractCASAscript.listCASATasks so that check can be ignored)
