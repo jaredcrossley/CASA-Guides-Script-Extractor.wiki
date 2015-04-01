@@ -300,3 +300,8 @@
 * added a bunch of stuff to benchmark.py, machine.py and parameters.py to handle having uncalibrated and calibrated data paths and URLs
 * kicked off a machine test for those changes (trying to tackle the idea of having conditionals for which stage to run on each data set at the machine class level)
 * I haven't committed anything for this yet since I want to deal with any problems (expecting mainly typos) that pop up from running the test
+
+##### 2015-03-31
+* finally ran test all the way through using uncalibrated/calibrated data paths and URLs along with the addition of the execStep init parameter in the benchmark class (and all the changes that propagated to other methods)
+* test looked good so I committed the changes to benchmark and machine classes
+* still need to update all of the parameters.py variables so I haven't committed that yet (technically means the python_translate repo is broken right now :P )
