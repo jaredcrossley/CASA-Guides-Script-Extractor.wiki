@@ -8,11 +8,10 @@
     * I think CASAglobals will depend on how the subprocess breakdown works when I construct the level above the machine class.
 1. **[done]** need to decide where scriptDir really needs to be, i found upon testing machine that things aren't actually setup to be running from a directory that isn't the actual scriptDir itself (d'oh)
     * I don't understand what I meant when I originally wrote this haha Things seem to be working correctly when running CASA from a directory that is not the scriptDir and even specifying a workDir that is not the directory CASA was launched in.
-1. need condition in machine class for only extracting and running calibration or imaging
+1. **[done]** need condition in machine class for only extracting and running calibration or imaging
     * can hack the dataSets input to machine initialization so that you can run different "batches" of cal, im or both
         * since the elements of dataSets aren't checked for uniqueness you could put the same data set more than once, then have the corresponding nIters, skipDownloads and stages value
         * e.g. dataSets = ['antennae', 'antennae', 'antennae'], nIters = [2, 3, 5], skipDownloads = [False, False, False], stages = ['cal', 'im', 'both'] would run the antenna calibration 2x, imaging 3x and both 5x
-    * **should include hack in documentation somewhere**
 1. need to make real decision on what outFile should be in machine.runBenchmarks
 1. could shorten up lines that use the jobs dict by defining variables local to the particular method for the parts needed e.g. look under runBenchmarks in the for loop that actually runs the benchmarks
 1. need to include check for trying to use dataURL when it is set to None in the parameters dictionary
