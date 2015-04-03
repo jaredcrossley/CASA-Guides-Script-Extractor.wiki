@@ -12,7 +12,7 @@
     * can hack the dataSets input to machine initialization so that you can run different "batches" of cal, im or both
         * since the elements of dataSets aren't checked for uniqueness you could put the same data set more than once, then have the corresponding nIters, skipDownloads and stages value
         * e.g. dataSets = ['antennae', 'antennae', 'antennae'], nIters = [2, 3, 5], skipDownloads = [False, False, False], stages = ['cal', 'im', 'both'] would run the antenna calibration 2x, imaging 3x and both 5x
-1. need to make real decision on what outFile should be in machine.runBenchmarks
+1. **[done]** need to make real decision on what outFile should be in machine.runBenchmarks
 1. could shorten up lines that use the jobs dict by defining variables local to the particular method for the parts needed e.g. look under runBenchmarks in the for loop that actually runs the benchmarks
 1. need to include check for trying to use dataURL when it is set to None in the parameters dictionary
 1. need to check that running version of CASA matches the data set name given
