@@ -305,3 +305,9 @@
 * finally ran test all the way through using uncalibrated/calibrated data paths and URLs along with the addition of the execStep init parameter in the benchmark class (and all the changes that propagated to other methods)
 * test looked good so I committed the changes to benchmark and machine classes
 * still need to update all of the parameters.py variables so I haven't committed that yet (technically means the python_translate repo is broken right now :P )
+
+##### 2015-04-02
+* updated parameters.py to include uncal and cal DataURL/Path for each entry
+* removed outFile parameter from benchmark.benchmark in favor of using a hard-coded file name (download_and_extract.log)
+* updated documentation to match changes from including the execStep parameter and removing the outFile parameter from the benchmark class
+* tried updating test_benchmark_curr_dir.py a bit (but I didn't try running it so whether it's really up to snuff is another question)
