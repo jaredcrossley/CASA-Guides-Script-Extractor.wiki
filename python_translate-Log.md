@@ -311,3 +311,7 @@
 * removed outFile parameter from benchmark.benchmark in favor of using a hard-coded file name (download_and_extract.log)
 * updated documentation to match changes from including the execStep parameter and removing the outFile parameter from the benchmark class
 * tried updating test_benchmark_curr_dir.py a bit (but I didn't try running it so whether it's really up to snuff is another question)
+
+##### 2015-04-05
+* worked through a few more bullets (mostly realizing things were already done)
+* added conditional that checks the input dataSets in the machine class match the version of CASA that is currently running
