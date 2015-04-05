@@ -25,6 +25,7 @@
 1. include docstring for __init__ methods?
 1. need to figure out how to deal with Mac not having lustre access for data that is stored in my lustre area
 1. add option to remove tar files?
+1. do I need to have both uncal and cal attributes in benchmark class? are they mutually exclusive so I never need to store both?
 1. figure out Python's version of private and public
 1. all methods should probably return something
 1. change docstrings to prescribe the function or method's effect as a command ("Do this", "Return that"), not as a description; e.g. don't write "Returns the pathname ...", instead write "Return the pathname..."
