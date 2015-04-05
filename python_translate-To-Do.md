@@ -17,7 +17,7 @@
 1. **[done]** need to include check for trying to use dataURL when it is set to None in the parameters dictionary
     * I don't explicitly check for the dataPaths being None but in the benchmark class it will raise an exception in the __ init __ method when it tries to run os.path.isfile on a NoneType
     * while this won't give an exact error message specifically related to what the benchmark class is trying to accomplish I think it is sufficient that it does not even finish constructing the object instance
-1. need to check that running version of CASA matches the data set name given
+1. **done** need to check that running version of CASA matches the data set name given
 1. need to decide where to save the machine information (e.g. txt file somewhere)
     * do I retrieve all the information we want for the machine?
 1. I need to figure out if the downloading and untarring is something that we want to be timing.
