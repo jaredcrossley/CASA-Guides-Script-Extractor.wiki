@@ -18,7 +18,8 @@
     * I don't explicitly check for the dataPaths being None but in the benchmark class it will raise an exception in the __ init __ method when it tries to run os.path.isfile on a NoneType
     * while this won't give an exact error message specifically related to what the benchmark class is trying to accomplish I think it is sufficient that it does not even finish constructing the object instance
 1. **[done]** need to check that running version of CASA matches the data set name given
-1. is the way a failuer is handled in doscriptExtraction correct?
+1. **[done]** is the way a failure is handled in doScriptExtraction correct?
+    * added a print statement from doScriptExtraction that mentions how the class is handling the failure
 1. need to decide where to save the machine information (e.g. txt file somewhere)
     * do I retrieve all the information we want for the machine?
 1. I need to figure out if the downloading and untarring is something that we want to be timing.
@@ -32,6 +33,12 @@
 1. figure out Python's version of private and public
 1. all methods should probably return something
 1. change docstrings to prescribe the function or method's effect as a command ("Do this", "Return that"), not as a description; e.g. don't write "Returns the pathname ...", instead write "Return the pathname..."
+1. should add some reporting (print statements) from the machine class so we know what is happening, especially as it loops over many data sets and iterations
+    * not sure if this is the best time to do this, will be affected by how the whole project works together
+1. think about changing the philosophy of printing things to the terminal to sending those reports to log files
+    * it is nice to have updates at the terminal so you can see that things are working and the program hasn't stalled
+    * it also gets quite cluttered when running multiple data sets and iterations
+    * if I have multiple machines running simultaneously then it will likely be a real mess
 1. need to change class docstring to standard Python style so information isn't redundant but I also still have a record of all the included attributes and methods
 1. put together report generation
     * plotting
