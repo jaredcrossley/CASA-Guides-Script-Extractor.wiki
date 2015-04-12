@@ -315,3 +315,12 @@
 ##### 2015-04-05
 * worked through a few more bullets (mostly realizing things were already done)
 * added conditional that checks the input dataSets in the machine class match the version of CASA that is currently running
+
+##### 2015-04-07
+* added and tested the generation of a machine information log file that is stored in each benchmark directory run by the machine class
+
+##### 2015-04-12
+* added the retrieval of the total physical memory, total number of physical cores and the CPU frequency to the machine class
+* made it so that info is also written to the machine logs
+* tested on both a cvpost machine (linux) and my Mac laptop
+* emailed Mark Lacy to see if there were any other machine specs he would like stored
