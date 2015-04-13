@@ -29,7 +29,8 @@
         * total physical memory
         * total number of physical cores
         * CPU frequency
-1. I need to figure out if the downloading and untarring is something that we want to be timing.
+1. **[done]** I need to figure out if the downloading and untarring is something that we want to be timing.
+    * yeah, why not? it's already setup and is all that is stored in the download_and_extract.log file
 1. consider changing to using curl instead of wget in benchmark (and remove part about adding Mac wget directory)
 1. consider changing from os.system to subprocess
 1. consider changing numpy import in machine.py to import just what is needed
