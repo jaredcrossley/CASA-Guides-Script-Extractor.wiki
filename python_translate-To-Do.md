@@ -20,8 +20,15 @@
 1. **[done]** need to check that running version of CASA matches the data set name given
 1. **[done]** is the way a failure is handled in doScriptExtraction correct?
     * added a print statement from doScriptExtraction that mentions how the class is handling the failure
-1. need to decide where to save the machine information (e.g. txt file somewhere)
-    * do I retrieve all the information we want for the machine?
+1. **[done]** need to decide where to save the machine information (e.g. txt file somewhere)
+    * info retrieved:
+        * OS
+        * lustre access
+        * Python version
+        * CASA version and revision
+        * total physical memory
+        * total number of physical cores
+        * CPU frequency
 1. I need to figure out if the downloading and untarring is something that we want to be timing.
 1. consider changing to using curl instead of wget in benchmark (and remove part about adding Mac wget directory)
 1. consider changing from os.system to subprocess
