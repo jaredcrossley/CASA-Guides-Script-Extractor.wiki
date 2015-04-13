@@ -33,7 +33,9 @@
     * yeah, why not? it's already setup and is all that is stored in the download_and_extract.log file
 1. **[done]** consider changing to using curl instead of wget in benchmark (and remove part about adding Mac wget directory)
     * switched over to curl since it is more generally available (both linux and Mac have it in their standard command directories)
-1. consider changing from os.system to subprocess
+1. **[done]** consider changing from os.system to subprocess
+    * only had to change one use in benchmark.downloadData
+    * actually increased security as it disallows shell injection
 1. consider changing numpy import in machine.py to import just what is needed
 1. include docstring for __init__ methods?
 1. need to figure out how to deal with Mac not having lustre access for data that is stored in my lustre area
