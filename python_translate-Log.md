@@ -332,4 +332,4 @@
     * this actually was a good thing in this case because it allows me to safely construct the curl command without having to worry about shell injection (since I have it setup to use shell=False when using user input)
     * all instances of subprocess used with shell=True (a few in machine and one in benchmark) are running on static commands that are hard-coded
     * tested on linux and Mac
-* cleaned up all imports (alphabetized and removed non-helpful "from <module> import <function> since it turns out that isn't faster)
+* cleaned up all imports (alphabetized and removed non-helpful "from < module > import < function > since it turns out that isn't faster)
