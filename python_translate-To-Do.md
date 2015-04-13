@@ -36,7 +36,9 @@
 1. **[done]** consider changing from os.system to subprocess
     * only had to change one use in benchmark.downloadData
     * actually increased security as it disallows shell injection
-1. consider changing numpy import in machine.py to import just what is needed
+1. **[done]** consider changing numpy import in machine.py to import just what is needed
+    * did some reading on this and found out that from <module> import <function> takes the same amount of time upon import (check this out http://programmers.stackexchange.com/questions/187403/import-module-vs-from-module-import-function)
+    * gave me an excuse to clean up my imports
 1. include docstring for __init__ methods?
 1. need to figure out how to deal with Mac not having lustre access for data that is stored in my lustre area
 1. add option to remove tar files?
