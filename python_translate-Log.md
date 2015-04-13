@@ -324,3 +324,12 @@
 * made it so that info is also written to the machine logs
 * tested on both a cvpost machine (linux) and my Mac laptop
 * emailed Mark Lacy to see if there were any other machine specs he would like stored
+
+##### 2015-04-13
+* switched from using wget to curl in benchmark.downloadData
+    * tested on linux and Mac
+* switched from os.system to subprocess in benchmark.downloadData (only spot it was used in my code)
+    * this actually was a good thing in this case because it allows me to safely construct the curl command without having to worry about shell injection (since I have it setup to use shell=False when using user input)
+    * all instances of subprocess used with shell=True (a few in machine and one in benchmark) are running on static commands that are hard-coded
+    * tested on linux and Mac
+* cleaned up all imports (alphabetized and removed non-helpful "from <module> import <function> since it turns out that isn't faster)
