@@ -39,7 +39,9 @@
 1. **[done]** consider changing numpy import in machine.py to import just what is needed
     * did some reading on this and found out that from <module> import <function> takes the same amount of time upon import (check this out http://programmers.stackexchange.com/questions/187403/import-module-vs-from-module-import-function)
     * gave me an excuse to clean up my imports
-1. include docstring for __init__ methods?
+1. **[done]** include docstring for __init__ methods?
+    * yes, added docstrings
+    * also placed parameters there (that I had been storing in the class docstrings)
 1. need to figure out how to deal with Mac not having lustre access for data that is stored in my lustre area
 1. add option to remove tar files?
 1. do I need to have both uncal and cal attributes in benchmark class? are they mutually exclusive so I never need to store both?
