@@ -43,6 +43,7 @@
     * yes, added docstrings
     * also placed parameters there (that I had been storing in the class docstrings)
 1. **[done]** need to figure out how to deal with Mac not having lustre access for data that is stored in my lustre area
+    * copied data sets to the Mac RAID array (elric)
 1. add option to remove tar files?
 1. do I need to have both uncal and cal attributes in benchmark class? are they mutually exclusive so I never need to store both?
 1. figure out Python's version of private and public
