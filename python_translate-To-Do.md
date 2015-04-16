@@ -44,7 +44,8 @@
     * also placed parameters there (that I had been storing in the class docstrings)
 1. **[done]** need to figure out how to deal with Mac not having lustre access for data that is stored in my lustre area
     * copied data sets to the Mac RAID array (elric)
-1. add option to remove tar files?
+1. **[done]** add option to remove tar files?
+    * yes, I've added a method called removeTarDir to benchmark class
 1. do I need to have both uncal and cal attributes in benchmark class? are they mutually exclusive so I never need to store both?
 1. figure out Python's version of private and public
     * if there really is private and public then I need to remove the private methods from the lists of methods in the class docstrings (currently just has all of the methods, regardless of whether I think the user should know about them)
