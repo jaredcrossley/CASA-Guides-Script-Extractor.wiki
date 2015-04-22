@@ -52,7 +52,7 @@
     * prefixed some instance variables and methods with an underscore to signify the closest thing to private in Python
 1. **[done]** all methods should probably return something
     * I don't believe this anymore. The status of the method's completion can be encoded in a return value but it seems more informative to have exceptions for errors that I check for and then if it completes then that's the end of the story. No need to decipher what True/False or 0/non-zero return codes mean.
-1. change docstrings to prescribe the function or method's effect as a command ("Do this", "Return that"), not as a description; e.g. don't write "Returns the pathname ...", instead write "Return the pathname..."
+1. **[done]** change docstrings to prescribe the function or method's effect as a command ("Do this", "Return that"), not as a description; e.g. don't write "Returns the pathname ...", instead write "Return the pathname..."
 1. should add some reporting (print statements) from the machine class so we know what is happening, especially as it loops over many data sets and iterations
     * not sure if this is the best time to do this, will be affected by how the whole project works together
 1. think about changing the philosophy of printing things to the terminal to sending those reports to log files
