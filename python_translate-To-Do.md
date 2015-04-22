@@ -48,8 +48,8 @@
     * yes, I've added a method called removeTarDir to benchmark class
 1. **[done]** do I need to have both uncal and cal attributes in benchmark class? are they mutually exclusive so I never need to store both?
     * I was able to get rid of the uncal and cal distinctions
-1. figure out Python's version of private and public
-    * if there really is private and public then I need to remove the private methods from the lists of methods in the class docstrings (currently just has all of the methods, regardless of whether I think the user should know about them)
+1. **[done]** figure out Python's version of private and public
+    * prefixed some instance variables and methods with an underscore to signify the closest thing to private in Python
 1. all methods should probably return something
 1. change docstrings to prescribe the function or method's effect as a command ("Do this", "Return that"), not as a description; e.g. don't write "Returns the pathname ...", instead write "Return the pathname..."
 1. should add some reporting (print statements) from the machine class so we know what is happening, especially as it loops over many data sets and iterations
