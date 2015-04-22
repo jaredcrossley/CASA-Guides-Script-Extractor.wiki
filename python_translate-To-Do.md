@@ -46,7 +46,8 @@
     * copied data sets to the Mac RAID array (elric)
 1. **[done]** add option to remove tar files?
     * yes, I've added a method called removeTarDir to benchmark class
-1. do I need to have both uncal and cal attributes in benchmark class? are they mutually exclusive so I never need to store both?
+1. **[done]** do I need to have both uncal and cal attributes in benchmark class? are they mutually exclusive so I never need to store both?
+    * I was able to get rid of the uncal and cal distinctions
 1. figure out Python's version of private and public
     * if there really is private and public then I need to remove the private methods from the lists of methods in the class docstrings (currently just has all of the methods, regardless of whether I think the user should know about them)
 1. all methods should probably return something
