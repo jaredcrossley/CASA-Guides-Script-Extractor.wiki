@@ -333,3 +333,41 @@
     * all instances of subprocess used with shell=True (a few in machine and one in benchmark) are running on static commands that are hard-coded
     * tested on linux and Mac
 * cleaned up all imports (alphabetized and removed non-helpful "from < module > import < function > since it turns out that isn't faster)
+
+##### 2015-04-14
+* added docstrings for __ init __ methods
+* also moved parameters from class docstrings there
+* added list of methods to class docstrings
+* I've been referring to PEP 257 for sorting these conventions out
+
+##### 2015-04-15
+* copied currently maintained benchmarking raw data from lustre onto the RAID array we use with the Macs (elric)
+* my idea is to add a key/value pair to the parameters dictionaries that specifies the data paths for when benchmarking Macs so it will just point to elric rather than lustre
+    * this is necessary for some benchmarking (e.g. 2012.1.00912.S) because there is no CASA guide associated with the data so it is not in the SV Science Portal location for download
+* next thing is just to add those key/value pairs to parameters.py
+* I need to also determine if any of those other non-sci portal data sets should be moved onto elric and create a procedure for updating their calibration and imaging scripts with new versions of CASA
+
+##### 2015-04-16
+* added Mac RAID array (elric) specific entries to the parameters.py dicts
+* added a conditional to machine module to use those entries if the machine does not have lustre access and is running Mac OS
+* added a more conventional docstring to parameters.py
+* added the method removeTarDir to benchmark class and a call to it in machine class when cleanUp is True
+* went through benchmark and machine classes removing uncal and cal distinction
+    * didn't commit it yet
+    * running a machine test of it now with each step option
+    * this is actually testing lots of changes I've made since it's been a while since I've run the code
+    * this is giving benchmark.removeTarDir a test for sure
+    * test was successful on linux but not on Mac
+    * revealed a shortcoming in the parameters.py for data sets that only have the scripts on lustre (I will probably need another key/value pair to contain the Mac location for those)
+
+##### 2015-04-20
+* did serious restructure of dictionaries in parameters.py
+* propagated the changes to machine module
+    * pushed these changes because it makes it easier to test on Mac
+* added scriptsSources keyword for machine init method
+    * added that to the README
+* need to do multiple data set test on linux and Mac to make sure these changes are good
+    * started test on linux
+        * this was successful
+    * started test on Mac
+        * this was successful
