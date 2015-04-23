@@ -60,6 +60,7 @@
     * it also gets quite cluttered when running multiple data sets and iterations
     * if I have multiple machines running simultaneously then it will likely be a real mess
 1. need to change class docstring to standard Python style so information isn't redundant but I also still have a record of all the included attributes and methods
+    * check that I'm happy with the attribute/parameter list orders
 1. put together report generation
     * plotting
     * markup tex file
