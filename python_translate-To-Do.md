@@ -53,14 +53,12 @@
 1. **[done]** all methods should probably return something
     * I don't believe this anymore. The status of the method's completion can be encoded in a return value but it seems more informative to have exceptions for errors that I check for and then if it completes then that's the end of the story. No need to decipher what True/False or 0/non-zero return codes mean.
 1. **[done]** change docstrings to prescribe the function or method's effect as a command ("Do this", "Return that"), not as a description; e.g. don't write "Returns the pathname ...", instead write "Return the pathname..."
-1. should add some reporting (print statements) from the machine class so we know what is happening, especially as it loops over many data sets and iterations
-    * not sure if this is the best time to do this, will be affected by how the whole project works together
-1. think about changing the philosophy of printing things to the terminal to sending those reports to log files
-    * it is nice to have updates at the terminal so you can see that things are working and the program hasn't stalled
-    * it also gets quite cluttered when running multiple data sets and iterations
-    * if I have multiple machines running simultaneously then it will likely be a real mess
-1. need to change class docstring to standard Python style so information isn't redundant but I also still have a record of all the included attributes and methods
-    * check that I'm happy with the attribute/parameter list orders
+1. **[done]** should add some reporting (print statements) from the machine class so we know what is happening, especially as it loops over many data sets and iterations
+    * just put a few in for now
+1. **[done]** think about changing the philosophy of printing things to the terminal to sending those reports to log files
+    * added quiet parameters to benchmark and machine so that the terminal messages can be turned off
+    * those messages are always written to benchmark/machine_wrapping.log files however
+1. **[done]** need to change class docstring to standard Python style so information isn't redundant but I also still have a record of all the included attributes and methods
 1. put together report generation
     * plotting
     * markup tex file
@@ -68,6 +66,7 @@
 1. build top-level scripts for actually interfacing with users
 1. put together frameworks to automatically run benchmarking across multiple machines from single script instance
     * do this in a parallel fashion
+1. check that I'm happy with the attribute/parameter list orders
 1. figure out what classes should be included in single files (essentially how everything should be set up as an actual Python module)
 1. figure out how to make download and setup easy for people starting benchmarking
 1. need to make a list of the things that need to be updated so the next item can be done without missing anything
