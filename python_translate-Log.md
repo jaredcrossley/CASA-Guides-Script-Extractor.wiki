@@ -371,3 +371,11 @@
         * this was successful
     * started test on Mac
         * this was successful
+
+##### 2015-05-01
+* read over the README to make sure everything is up to date
+    * updated some stuff in the benchmark/machine workflow
+    * updated the examples
+    * added some information about what to do when a new version of CASA comes out and about adding a new data set to the list for benchmarking
+    * removed the old README section
+* updated parameters.py to point to 2012.1.00912.S in Anand's lustre area
