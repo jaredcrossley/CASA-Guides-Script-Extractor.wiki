@@ -65,11 +65,12 @@
     * plotting
     * markup tex file
     * spreadsheet file
-1. build top-level scripts for actually interfacing with users
 1. put together frameworks to automatically run benchmarking across multiple machines from single script instance
     * do this in a parallel fashion
+1. do some serious timing comparisons of running with execfile and with subprocess
 1. check that I'm happy with the attribute/parameter list orders
 1. figure out what classes should be included in single files (essentially how everything should be set up as an actual Python module)
+1. build top-level scripts for actually interfacing with users
 1. figure out how to make download and setup easy for people starting benchmarking
 1. need to make a list of the things that need to be updated so the next item can be done without missing anything
     * updating Python scripts to new CASA version for the data sets we just took from manual reductions
