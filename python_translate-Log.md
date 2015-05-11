@@ -379,3 +379,37 @@
     * added some information about what to do when a new version of CASA comes out and about adding a new data set to the list for benchmarking
     * removed the old README section
 * updated parameters.py to point to 2012.1.00912.S in Anand's lustre area
+
+##### 2015-05-06
+* spent some time over the past few days figuring out how I can run casa over ssh, with subprocess, with -c, on Mac, on linux etc.
+* things that work
+    * linux bash script ssh'ing to casa -c on Python script on another linux machine
+    * same as above but onto Mac (using swapped IPython directory from linux tarball)
+    * Mac bash script ssh'ing to casa -c on Python script on a linux machine
+    * same as above but onto a Mac (with swapped IPython)
+    * linux Python script (subprocess.call) ssh'ing to casa -c to Python script on another linux machine
+    * same as above but with subprocess.check_output
+        * printing return value game normal terminal output
+    * linux Python script (both subprocess.call and check_output) ssh'ing to casa -c to Python script on Mac (with swapped IPython)
+    * Mac Python script (both call and check_output) ssh'ing to casa -c to Python script on linux machine
+    * same as above but Mac to Mac (w/ swapped IPython)
+* started working on finding the proper setup to run CASA on test_benchmark_curr_dir.py locally through subprocess on a plain Python file
+    * envoked as "python local.py"
+* not only testing it this way but also in the "old" style of starting CASA and running execfile on test_bechmark_curr_dir.py
+* ran full benchmark test with both the Python file style and CASA execfile style
+    * one parallel test with quiet = False and another with True
+    * this is all to test out that the sys.stdout.flush stuff I need to do to get the Python file style to work doesn't change the log contents under any condition
+    * the Python file style should never have terminal output (as intended) but the execfile style should when quiet = False
+    * subprocess with quiet = False was successful
+    * execfile with quiet = False was successful
+    * subprocess with quiet = True was successful
+    * execfile with quiet = True was successful
+* ran a machine test with both the subprocess style and the execfile style
+    * also ran these with --nologger and --nogui like the old benchmarking script
+    * everything looked successful in terms of the logs but the subprocess job got stuck after CASA terminated
+    * there were still a few windows that popped up but I couldn't tell if they came from one, or both
+* should probably do this with quiet = False and True too
+* decided I don't like where machine_info.log and machine_wrapping.log are saved (currently in the benchmark working directory)
+    * I think I want those in the machine working directory instead
+    * fixed it
+* it might be worth doing a serious comparison of the times between subprocess running and execfile because the execfile job finished well before the subprocess one...
