@@ -20,7 +20,7 @@
 1. **[done]** need to check that running version of CASA matches the data set name given
 1. **[done]** is the way a failure is handled in doScriptExtraction correct?
     * added a print statement from doScriptExtraction that mentions how the class is handling the failure
-1. need to decide where to save the machine information (e.g. txt file somewhere)
+1. **[done]** need to decide where to save the machine information (e.g. txt file somewhere)
     * changed my mind about this being done, I decided that machine_info and machine_wrapping.log would be better in the machine working directory instead of the benchmark working directory
     * make sure when I change this that all of the machine_wrapping.log content is in the single file (currently it is split between each data set)
     * info retrieved:
