@@ -413,3 +413,80 @@
     * I think I want those in the machine working directory instead
     * fixed it
 * it might be worth doing a serious comparison of the times between subprocess running and execfile because the execfile job finished well before the subprocess one...
+
+##### 2015-05-11
+* added a sys.stdout.flush() call in the machine.writeToWrappingLog method to see if I can get the Python file style to work
+    * started a test of this fix attempt
+    * running both execfile and Python file style
+    * quiet = False
+    * I think this will be the first test of changing the machine wrapping log location (and will make sure all messages print to the terminal)
+    * Python file style still hung
+    * machine wrapping log changes looked successful however
+* added a sys.stdout.flush() call in the benchmark.writeToWrappingLog method too
+    * as I looked over benchmark.py there were a lot of places where that method would run without sys.stdout.flush() being called and that's the most likely culprit I can think of right now, especially with quiet = False
+    * started up a new test with that call added an all other sys.stdout.flush() calls, only related to the write method, commented out
+    * didn't help
+* had to do some rearranging of __ init __ method in machine class
+    * not sure if I am really satisfied with how all the sections of that method are arranged, I would like to look through it all and make sure things are in a sensical order
+
+##### 2015-05-13
+* played with subprocess.Popen a bit but didn't really get anywhere fixing machine.py
+* put in os.fsync(sys.stdout.fileno()) calls after sys.stdout.flush() calls to see if I can get subprocess.call to return
+* running test will wait until tomorrow since I'm working at home with flaky internet and no access to VNC
+    * should try this with the subprocess.call setup I have and Popen with communicate
+
+##### 2015-05-14
+* removed os.fsync calls because they don't work on sys.stdout/in/err directly
+* running test of test_benchmark_curr_dir.py with subprocess.call to double-check that running benchmark directly works with subprocess
+* something went wrong with that test but it's hard to say what
+    * it looks like it died part of the way through running so I'm thinking it had to do with my laptop shutting down
+    * unfortunately that would mean that using screen does not protect running the benchmarking perfectly
+* tested without --nologger and --nogui (and without my comp dieing) and it was successful
+* tested with --nologger and --nogui (again, comp staying happy) and it was successful
+    * biggest complaint here is that plots still appeared
+* I am seeing two processes running casapy.py when using subprocess...
+    * I see this running test_benchmark too
+* ran a benchmark test with stdout and stderr set to devnull file object
+    * just to make matters more confusing, this now seems to be working almost perfectly
+    * only caveat to that is I don't see the CASA version and revision info at the top of the casapy log files (it's printed somewhere in the middle...)
+    * this may be working now because I've since added more sys.stdout.flush() calls
+    * maybe the CASA version and revision were placed later in the log file because they weren't flushed before adding all of the logger output to that file's buffer, then when the logger fills the buffer the version info goes with it but for some reason as the last of it
+* added benchmark._printAndFlush convenience method to make sure any plain print statements are followed immediately by a sys.stdout.flush() call
+    * tested and works
+* execfile also works with _printAndFlush so I committed it
+* added a _printAndFlush method to machine class too, can't hurt at this point
+
+##### 2015-05-17
+* ran test of machine with stdout and stderr set to devnull file object instead of subprocess.PIPE
+    * looks like it still hangs
+    * I checked the ~/.casa/ipython/IPython_crash_report.txt file and it reports a IPython crash 2 seconds after the last machine benchmarking logger output
+    * this usually waits for you to press return to finish closing it out so I think that's what is making it hang
+* ran a test of machine like the immediately previous bullet but without --nologger and --nogui
+    * I'm trying to test if execution gets out of the IPython shell mainloop call in casapy.py; if the logger gets killed then I know the mainloop finishes and if it doesn't then I know that's where the execution gets stuck
+    * the logger went away on its own (everything but a couple viewer windows) so it looks like it makes it out of the mainloop call
+* testing has been slow going because of my home internet destroying a lot of jobs midway through
+
+##### 2015-05-18
+* ran test of test_machine_curr_dir.py calling matplotlib.use('Agg') in my ~/.casa/prelude.py file
+    * this is an attempt to avoid IPython crashing at the very end causing the script to hang since it looks like it was a tkagg thing that was having problems
+    * ran with --nologger and --nogui and I'm actually not seeing any plots or viewers appearing :)
+    * the process still hung but the IPython crash traceback was empty (that's helpful)
+* ran a test without --nologger and --nogui to see if I can get to the bottom of what's happening because there's obviously no information in the IPython crash log
+    * this finished without hanging!
+    * I need to go through and check the results to make sure everything worked as it should have
+    * this is a bit puzzling (and aggrevating)
+* I really need to run with cleanup=False to make sure plots and images are created properly
+
+##### 2015-05-20
+* ran a test using 'Agg' and --nologger just to see if I can cut that nusance out when running on multiple machines
+    * also ran with cleanup=False so I can check the results
+    * no plots or viewers appeared
+    * images and logs appear to be correct so I think it was successful
+* need to test this on Mac
+* next will be testing over ssh
+* need to figure out how to deal with prelude.py
+    * safest would probably be to copy normal file to a backup, make a new file setting to 'Agg', run benchmarks, remove temporary prelude file and rename original
+    * can take advantage of linux machines all sharing the same prelude.py file over the filer
+    * Mac benchmarking will need to have the file changed on the remote machine because it does not use shared home directory
+* need to switch to using subprocess.Popen so each process can be kicked off without waiting for them to finish
+    * this will require some planning on how to get this to work how I want it
