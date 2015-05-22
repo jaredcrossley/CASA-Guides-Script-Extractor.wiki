@@ -490,3 +490,20 @@
     * Mac benchmarking will need to have the file changed on the remote machine because it does not use shared home directory
 * need to switch to using subprocess.Popen so each process can be kicked off without waiting for them to finish
     * this will require some planning on how to get this to work how I want it
+
+##### 2015-05-21
+* realized some amount of my tests had been using a normal text file on lustre instead of devnull for the unwanted terminal output
+    * I will need to scrutinize the next few tests
+* ran a machine test like the previous one but with devnull set properly
+    * just want to check things are right with that before moving on
+    * everything looks like it should so fixing that devnull file typo is all set
+* added prelude.py swapping so matplotlib is set to Agg for benchmarking in my testing script local.py
+    * this setup currently only accomodates linux machines that share my home directory over the filer
+    * debugged and good to go as advertised
+* ran a machine test using subprocess.Popen
+    * successful
+* looks like I can detach the screen session now without crashing the benchmark
+    * now I can run stuff overnight
+* I'm realizing that my prelude.py solution makes it so your CASA setup files are altered until the benchmarking is done which is not good
+    * need to come up with a way to switch it back as soon as possible and best case would be also reporting that benchmarking is running but your prelude.py is back to normal
+    * maybe there's an alternative that does not require file shuffling
