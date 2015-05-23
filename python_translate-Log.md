@@ -507,3 +507,26 @@
 * I'm realizing that my prelude.py solution makes it so your CASA setup files are altered until the benchmarking is done which is not good
     * need to come up with a way to switch it back as soon as possible and best case would be also reporting that benchmarking is running but your prelude.py is back to normal
     * maybe there's an alternative that does not require file shuffling
+
+##### 2015-05-22
+* ran local machine test with shell=True (inputting command as one long string)
+    * successful
+    * if I want to run ssh and then CASA in one Popen call I need to use shell=True
+    * idea below for prelude.py handling also necessitates this style
+* here's my new idea for dealing with prelude.py
+    * in the subprocess call, include a command to add a benchmarking variable
+    * in prelude.py, have a conditional that checks that the environment variables include that benchmarking variable (just like how I have set up for pipeline with SCIPIPE_HEURISTICS)
+    * if it does then it will do the matplotlib.use('Agg') call
+    * can have the top-level script add the lines that do the above to prelude.py automatically
+        * will have conditionals for checking if it's already there
+        * need to alter the prelude file non-destructively
+        * this cuts down on install and setup junk the user has to fiddle with
+* ran test of top_level.py with the export DA_BENCH stuff plus the new prelude handling
+    * successful
+* added top_level.py and remote_machine_worker.py to the repo
+    * top_level was my local.py testing script for getting subprocess working
+    * remote_machine_worker was test_machine_curr_dir.py
+* put together above prelude.py modifying code in top_level.py (now in repo)
+    * debugged and good to go for linux machines on the home directory filer
+    * committed this
+* need to think about how this all would work running on Mac going to all other machines...
