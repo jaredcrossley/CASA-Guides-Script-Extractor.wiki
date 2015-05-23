@@ -67,6 +67,12 @@
     * spreadsheet file
 1. put together frameworks to automatically run benchmarking across multiple machines from single script instance
     * do this in a parallel fashion
+    * can we have some diagnostic printing to terminal at this stage?
+    * think about removal of casapy and ipython log files from remote machines
+    * get prelude handling setup for benchmarking on Mac as well
+    * think about how this would work starting on a linux workstation **AND** on a Mac
+    * how do we tell the script what will be benchmarked, how many times and on what machines?
+    * rename top_level.py and remote_machine_worker.py to something better
 1. do some serious timing comparisons of running with execfile and with subprocess
 1. check that I'm happy with the attribute/parameter list orders
 1. figure out what classes should be included in single files (essentially how everything should be set up as an actual Python module)
