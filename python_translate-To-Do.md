@@ -76,7 +76,11 @@
     * rename top_level.py and remote_machine_worker.py to something better
 1. do some serious timing comparisons of running with execfile and with subprocess
 1. check that I'm happy with the attribute/parameter list orders
+1. make sure all methods print/write diagnostic messages that it makes sense for
+    * benchmark.useOtherBmarkScripts and benchmark.emptyCurrentRedDir should probably have some
+    * methods starting with _ should probably not
 1. figure out what classes should be included in single files (essentially how everything should be set up as an actual Python module)
+    * see translate log 2015-05-23 entry
 1. build top-level scripts for actually interfacing with users
 1. figure out how to make download and setup easy for people starting benchmarking
 1. need to make a list of the things that need to be updated so the next item can be done without missing anything
