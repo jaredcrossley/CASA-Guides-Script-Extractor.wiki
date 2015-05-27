@@ -530,3 +530,38 @@
     * debugged and good to go for linux machines on the home directory filer
     * committed this
 * need to think about how this all would work running on Mac going to all other machines...
+
+##### 2015-05-23
+* some musings on the benchmarking module setup and how the repo will work
+    * everything in benchmark and machine would be folded into a single module (but not necessarily a single file; maybe but I don't know)
+    * call the whole thing something like DA_benchmark
+    * put it all into a directory with an __ init __.py file
+    * that directory would be a sub-directory of the repo
+    * all of the previously existing, general, stuff would remain in the main repo directory (i.e. extractCASAscript.py, casa_call.py, readcol.py)
+* setup passwordless ssh for my NRAO accounts; why didn't I do that when I started the job? :'(
+    * this is now a requisite for running top_level.py for remote machines
+* ran a test of top_level.py from perseus on cvpost035 testing ssh
+    * looks successful overall but there are some logging problems
+    * the very first extraction log has the CASA startup terminal junk in it
+    * I did not delete this test so it needs a thorough review of all of the files and I need to get to the bottom of why that extraction log has extra stuff in it
+* set quiet=True in remote_machine_worker.py as it should be from now on
+
+##### 2015-05-25
+* started investigating the results of my last machine top_level.py run
+    * seeing the CASA startup text in the extract script log seems to have to do with running extractCASAscript.listTasks in benchmark.__ init __
+    * we capture its output with stdout and apparently the buffer isn't empty before it is switched over for that function
+    * added a sys.stdout.flush() call before switching stdout and stderr for listTasks
+    * unfortunately this necessitates testing benchmark and machine with execfile
+    * everything else seems to be O.K. but when I when I re-test the ssh top_level code I need to go over everything carefully again
+* went to run tests of benchmark and machine with execfile but they failed because I detached the screen sessions when they wanted to display plots and viewers
+    * I'll try it tomorrow
+
+##### 2015-05-26
+* ran execfile test of test_benchmark_curr_dir.py
+    * successful
+* ran execfile test of test_machine_curr_dir.py
+    * successful
+* ran remote machine test with top_level.py again
+    * perseus to cvpost048
+    * fixed CASA startup info appearing in script extract log
+    * successful
