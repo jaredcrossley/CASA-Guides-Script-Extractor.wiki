@@ -73,6 +73,7 @@
     * think about how this would work starting on a linux workstation **AND** on a Mac
     * how do we tell the script what will be benchmarked, how many times and on what machines?
     * document the fact that you need passwordless ssh setup to run top_level.py for remote machines
+    * document the fact that prelude.py is modified when using this
     * rename top_level.py and remote_machine_worker.py to something better
 1. do some serious timing comparisons of running with execfile and with subprocess
 1. check that I'm happy with the attribute/parameter list orders
