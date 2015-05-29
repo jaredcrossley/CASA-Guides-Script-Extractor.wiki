@@ -591,3 +591,24 @@
     * added a `time.sleep(10)` call **before** checking that files exists
 * ran yet another two-machine top_level.py test
     * this was successful!
+
+##### 2015-05-28
+* did some thinking about top_level.py and possibly making it a new class
+    * decided against it
+    * pros would be
+        * could help maintainability
+    * cons would be
+        * more overhead to develop
+        * I don't really see this being used for anything else (i.e. would be an inflexible class)
+        * would require another wrapper on top of that
+* worked on prelude.py modification portion of top_level.py
+    * I think things are how they should be for benchmarking linux and Mac and for running top_level.py on linux and Mac
+    * still needs to be thoroughly tested though
+* added `setupDevNull` function since setting stdout/err to devnull and putting them back will be done repeatedly in this script
+* added section to write script that will run over ssh on remote machines
+    * not general at all
+    * will have all of the input benchmarking itinerary populate it when I get that working
+* added a list of tasks I could think of that top_level.py will do when done to the top of the file
+* in the back of my mind I've been mulling over a GUI that this could use to get the itinerary from the user
+    * could be very strict (i.e. step 1: pick machines, step 2: pick data sets, step 3: pick exec steps, step 4: pick N iterations...)
+    * could disallow shell-injection potential in the subprocess call that starts CASA over ssh...
