@@ -612,3 +612,8 @@
 * in the back of my mind I've been mulling over a GUI that this could use to get the itinerary from the user
     * could be very strict (i.e. step 1: pick machines, step 2: pick data sets, step 3: pick exec steps, step 4: pick N iterations...)
     * could disallow shell-injection potential in the subprocess call that starts CASA over ssh...
+
+##### 2015-06-06
+* created itinerary.py to hold a dictionary that will specify all of the data sets, hosts, steps, etc. to be run in benchmarking
+* began setting up using itinerary.py in top_leve.py
+    * put in the import and tons of checks to try to properly constrain the values that people put into itinerary.py
