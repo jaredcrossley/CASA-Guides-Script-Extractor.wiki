@@ -617,3 +617,5 @@
 * created itinerary.py to hold a dictionary that will specify all of the data sets, hosts, steps, etc. to be run in benchmarking
 * began setting up using itinerary.py in top_leve.py
     * put in the import and tons of checks to try to properly constrain the values that people put into itinerary.py
+    * put in checks to make sure inputs in itinerary.py are consistent with what is possible from the parameters.py info
+* tested all of the checks
