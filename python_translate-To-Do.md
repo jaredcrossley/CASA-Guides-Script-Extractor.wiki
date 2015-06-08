@@ -72,6 +72,7 @@
     * get prelude handling setup for benchmarking on Mac as well
     * think about how this would work starting on a linux workstation **AND** on a Mac
     * how do we tell the script what will be benchmarked, how many times and on what machines?
+    * look for places where setting a variable can be used so that several function calls can use that instead of building the filename (or whatever) in multiple places (reduce chance of something changing and missing a spot where it is used)
     * document the fact that you need passwordless ssh setup to run top_level.py for remote machines
     * document the fact that prelude.py is modified when using this
     * rename top_level.py and remote_machine_worker.py to something better
@@ -83,6 +84,8 @@
 1. figure out what classes should be included in single files (essentially how everything should be set up as an actual Python module)
     * see translate log 2015-05-23 entry
 1. build top-level scripts for actually interfacing with users
+1. change git clone call in top_level.py when/if python_translate is merged into master
+    * `-b python_translate` part needs to be removed in that event
 1. figure out how to make download and setup easy for people starting benchmarking
 1. need to make a list of the things that need to be updated so the next item can be done without missing anything
     * updating Python scripts to new CASA version for the data sets we just took from manual reductions
