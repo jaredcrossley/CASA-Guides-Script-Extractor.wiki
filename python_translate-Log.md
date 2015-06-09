@@ -619,3 +619,17 @@
     * put in the import and tons of checks to try to properly constrain the values that people put into itinerary.py
     * put in checks to make sure inputs in itinerary.py are consistent with what is possible from the parameters.py info
 * tested all of the checks
+
+##### 2015-06-08
+* made it so remote machine file is generated from the itinerary
+    * tested
+* added check in top_level to see if workDir exists on the remote machine
+    * tested
+* fixed scriptsSources typo in itinerary.py
+* added cloning the repo to the remote machine with a check to make sure it doesn't exist before doing so
+    * tested
+* a big thing when I'm done doing this piece-meal developing of each step will be to merge all of these for loops that run over the benchmarking host list
+* added scp'ing remote machine script to remote machine
+    * tested
+* added removal of remote repo and remote machine script
+    * tested
