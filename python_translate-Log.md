@@ -633,3 +633,10 @@
     * tested
 * added removal of remote repo and remote machine script
     * tested
+
+##### 2015-06-10
+* added a couple lines top top_level.py that add a trailing / to workDir if there isn't one already
+* generalized the section that starts CASA over ssh using the itinerary variables
+    * untested so far
+* added section to remove remote casapy and ipython .log files
+    * untested so far
