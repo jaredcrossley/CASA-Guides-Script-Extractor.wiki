@@ -641,9 +641,22 @@
 * added section to remove remote casapy and ipython .log files
     * untested so far
 
-##### 3015-06-11
+##### 2015-06-11
 * started a real benchmarking test on a couple cvpost nodes for the first time in a while
     * this contains almost all of the steps to be included in top_level.py
     * this was successful
 * it appears that there may be a problem with the way things are set up for generating the remote machine script if you are running python on top_level.py from within the workDir
 * had to cherry-pick the commit jmalone made to extractCASAscript.py `5e0574c`
+
+##### 2015-06-16
+* automated adding the `scriptDir` in the remote machine script
+* tried a workaround for the part of top_level.py that starts the benchmarking code on each machine to be able to use `shell=False` in `subprocess.Popen()`
+    * tested this on the cvpost machines
+    * couldn't get it to work and since it wasn't broken to begin with and the formation of the `shell=True` command is protected behind a bunch of logic I think we're safe
+
+##### 2015-06-17
+* cleaned up header in top_level.py
+* added formal documentation to top of top_level.py
+* added docstring to `top_level.setupDevNull`
+* formalized documentation at the top of itinerary.py
+* fixed up the header docs in parameters.py a little
