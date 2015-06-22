@@ -660,3 +660,9 @@
 * added docstring to `top_level.setupDevNull`
 * formalized documentation at the top of itinerary.py
 * fixed up the header docs in parameters.py a little
+
+##### 2015-06-21
+* added some status print statements to top_level.py
+* found and fixed the problem with executing top_level.py from the workDir (see notes entry on 2015-06-11)
+    * it was simply because as each script was generated the "local" copy was also deleted
+    * fixed by making a single working_remote_script.py file that is generated for each host, truncated at each iteration, scp'd over to the correct file name and then only removed once all remote machine scripts are done being created
