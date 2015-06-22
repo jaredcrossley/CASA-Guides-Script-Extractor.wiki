@@ -629,7 +629,7 @@
 * added cloning the repo to the remote machine with a check to make sure it doesn't exist before doing so
     * tested
 * a big thing when I'm done doing this piece-meal developing of each step will be to merge all of these for loops that run over the benchmarking host list
-* added scp'ing remote machine script to remote machine
+* added `scp`'ing remote machine script to remote machine
     * tested
 * added removal of remote repo and remote machine script
     * tested
@@ -662,7 +662,7 @@
 * fixed up the header docs in parameters.py a little
 
 ##### 2015-06-21
-* added some status print statements to top_level.py
-* found and fixed the problem with executing top_level.py from the workDir (see notes entry on 2015-06-11)
+* added some status `print` statements to top_level.py
+* found and fixed the problem with executing top_level.py from the `workDir` (see notes entry on 2015-06-11)
     * it was simply because as each script was generated the "local" copy was also deleted
-    * fixed by making a single working_remote_script.py file that is generated for each host, truncated at each iteration, scp'd over to the correct file name and then only removed once all remote machine scripts are done being created
+    * fixed by making a single working_remote_script.py file that is generated for each host, truncated at each iteration, `scp`'d over to the correct file name and then only removed once all remote machine scripts are done being created
