@@ -76,11 +76,11 @@
     * document the fact that you need passwordless ssh setup to run top_level.py for remote machines
     * document the fact that prelude.py is modified when using this
     * rename top_level.py and remote_machine_worker.py to something better
-1. do some serious timing comparisons of running with execfile and with subprocess
+1. fix top_level.py so that it can be executed from within workDir (see translation notes entry on 2015-06-11)
 1. check that I'm happy with the attribute/parameter list orders
 1. make sure all methods print/write diagnostic messages that it makes sense for
     * benchmark.useOtherBmarkScripts and benchmark.emptyCurrentRedDir should probably have some
-    * methods starting with _ should probably not
+    * methods starting with `_` should probably not
 1. figure out what classes should be included in single files (essentially how everything should be set up as an actual Python module)
     * see translate log 2015-05-23 entry
 1. build top-level scripts for actually interfacing with users
