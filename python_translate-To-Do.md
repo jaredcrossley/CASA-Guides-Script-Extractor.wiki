@@ -2,10 +2,6 @@
     * had to do with readcol.py assuming row inputs to numpy.asarray were of type float when our usage always includes a string
 1. **[done]** can I find a way to intercept all stdout stuff so that I can keep the terminal clean?
     * found a way to manipulate the stdout and stderr, C-level, file descriptors so whatever is set in CASA is irrelevant
-1. the sharing and passing around of variables is really a mess between the benchmark and machine classes right now
-    * this should probably be down-prioritized for later, after more of the overall structure is in place so I can get a handle on what each part should do on its own and when combined
-    * Looks like scriptDir should not be in either machine or benchmark classes but in the top-most wrapper script that I create for running everything. This is because if someone is using either class then they have Python pointed at the directory that holds the source code, and if that directory does not contain the entire package that is their problem.
-    * I think CASAglobals will depend on how the subprocess breakdown works when I construct the level above the machine class.
 1. **[done]** need to decide where scriptDir really needs to be, i found upon testing machine that things aren't actually setup to be running from a directory that isn't the actual scriptDir itself (d'oh)
     * I don't understand what I meant when I originally wrote this haha Things seem to be working correctly when running CASA from a directory that is not the scriptDir and even specifying a workDir that is not the directory CASA was launched in.
 1. **[done]** need condition in machine class for only extracting and running calibration or imaging
@@ -61,11 +57,7 @@
     * added quiet parameters to benchmark and machine so that the terminal messages can be turned off
     * those messages are always written to benchmark/machine_wrapping.log files however
 1. **[done]** need to change class docstring to standard Python style so information isn't redundant but I also still have a record of all the included attributes and methods
-1. put together report generation
-    * plotting
-    * markup tex file
-    * spreadsheet file
-1. put together frameworks to automatically run benchmarking across multiple machines from single script instance
+1. **[done]** put together frameworks to automatically run benchmarking across multiple machines from single script instance
     * do this in a parallel fashion
     * can we have some diagnostic printing to terminal at this stage?
     * think about removal of casapy and ipython log files from remote machines
@@ -77,14 +69,21 @@
     * document the fact that prelude.py is modified when using this
     * rename top_level.py and remote_machine_worker.py to something better
 1. **[done]** fix top_level.py so that it can be executed from within workDir (see translation notes entry on 2015-06-11)
+1. the sharing and passing around of variables is really a mess between the benchmark and machine classes right now
+    * Looks like scriptDir should not be in either machine or benchmark classes but in the top-most wrapper script that I create for running everything. This is because if someone is using either class then they have Python pointed at the directory that holds the source code, and if that directory does not contain the entire package that is their problem.
+    * I think CASAglobals will depend on how the subprocess breakdown works when I construct the level above the machine class.
+1. get to the bottom of the listCASATasks stuff where it prints out the modules that are not in the script but are in the running version of CASA (does it matter that the script internal variable does not match the running CASA tasklist since I automatically update the internal variable? maybe update extractCASAscript.listCASATasks so that check can be ignored)
 1. check that I'm happy with the attribute/parameter list orders
 1. make sure all methods print/write diagnostic messages that it makes sense for
     * benchmark.useOtherBmarkScripts and benchmark.emptyCurrentRedDir should probably have some
     * methods starting with `_` should probably not
 1. figure out what classes should be included in single files (essentially how everything should be set up as an actual Python module)
     * see translate log 2015-05-23 entry
-1. build top-level scripts for actually interfacing with users
-1. change git clone call in top_level.py when/if python_translate is merged into master
+1. put together report generation
+    * plotting
+    * markup tex file
+    * spreadsheet file
+1. change git clone call in run_benchmarks.py when/if python_translate is merged into master
     * `-b python_translate` part needs to be removed in that event
 1. figure out how to make download and setup easy for people starting benchmarking
 1. need to make a list of the things that need to be updated so the next item can be done without missing anything
@@ -93,4 +92,3 @@
     * if new data sets are added that are stored in lustre they also need to be placed on elric
     * update parameters.py
 1. how could updating parameters.py be automated or made easier for humans?
-1. get to the bottom of the listCASATasks stuff where it prints out the modules that are not in the script but are in the running version of CASA (does it matter that the script internal variable does not match the running CASA tasklist since I automatically update the internal variable? maybe update extractCASAscript.listCASATasks so that check can be ignored)
