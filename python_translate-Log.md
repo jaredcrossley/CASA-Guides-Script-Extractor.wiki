@@ -666,3 +666,9 @@
 * found and fixed the problem with executing top_level.py from the `workDir` (see notes entry on 2015-06-11)
     * it was simply because as each script was generated the "local" copy was also deleted
     * fixed by making a single working_remote_script.py file that is generated for each host, truncated at each iteration, `scp`'d over to the correct file name and then only removed once all remote machine scripts are done being created
+
+##### 2015-06-22
+* changed README to explain how to do benchmarking with top_level.py
+* changed top_level.py to run_benchmarks.py and updated all references to that name
+* removed remote_machine_worker.py and removed all references to it
+* did some rearranging of the python_translate To Do wiki page
