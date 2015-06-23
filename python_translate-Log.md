@@ -672,3 +672,6 @@
 * changed top_level.py to run_benchmarks.py and updated all references to that name
 * removed remote_machine_worker.py and removed all references to it
 * did some rearranging of the python_translate To Do wiki page
+* removed `scriptDir` from `benchmark` and `machine` classes
+    * if someone is using either class then they have Python pointed at the directory that holds the source code, and if that directory does not contain the entire package that is their problem
+* noticed that they switched to CASA 4.4.0 on the cluster so I will need to do that update before I can do any further testing
