@@ -71,8 +71,9 @@
 1. **[done]** fix top_level.py so that it can be executed from within workDir (see translation notes entry on 2015-06-11)
 1. **[done]** the sharing and passing around of variables is really a mess between the benchmark and machine classes right now
     * Looks like scriptDir should not be in either machine or benchmark classes but in the top-most wrapper script that I create for running everything. This is because if someone is using either class then they have Python pointed at the directory that holds the source code, and if that directory does not contain the entire package that is their problem.
-1. get to the bottom of the listCASATasks stuff where it prints out the modules that are not in the script but are in the running version of CASA (does it matter that the script internal variable does not match the running CASA tasklist since I automatically update the internal variable? maybe update extractCASAscript.listCASATasks so that check can be ignored)
+1. **[done]**get to the bottom of the listCASATasks stuff where it prints out the modules that are not in the script but are in the running version of CASA (does it matter that the script internal variable does not match the running CASA tasklist since I automatically update the internal variable? maybe update extractCASAscript.listCASATasks so that check can be ignored)
     * I'm also noticing that it only does that for the first data set if there are multiple data sets run in a single benchmark
+    * see translate log entry from 2015-06-23 for explanation for what was wrong and how it was fixed
 1. check that I'm happy with the attribute/parameter list orders
 1. make sure all methods print/write diagnostic messages that it makes sense for
     * benchmark.useOtherBmarkScripts and benchmark.emptyCurrentRedDir should probably have some
