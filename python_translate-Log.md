@@ -675,3 +675,23 @@
 * removed `scriptDir` from `benchmark` and `machine` classes
     * if someone is using either class then they have Python pointed at the directory that holds the source code, and if that directory does not contain the entire package that is their problem
 * noticed that they switched to CASA 4.4.0 on the cluster so I will need to do that update before I can do any further testing
+
+##### 2015-06-23
+* started looking into updating parameters.py for the new version of CASA (4.4.0) but the CASA guides haven't even been released for that version
+* decided to just hack parameters.py in my lustre copy so that I could run the `scriptDir` test I wanted to yesterday
+    * this meant changing the last two numbers from 43 to 44 for the 2012.1.00912.S and NGC data sets
+    * also had to change the lustre copy of itinerary.py to say the 44 data sets
+* started benchmark test with 2 cvpost nodes running a couple data sets to test the removal of `scriptDir`
+    * first try looked successful in terms of the benchmarking but none of the file and directory cleanup at the end of run_benchmarks.py was done
+    * looks like it was because my ssh connection terminated because of the my flaky home internet and that screwed up the `ssh-agent` so the last couple commands (over `ssh`) were waiting for my password
+    * I didn't notice the password prompt at first
+    * I'm going to call this test a success
+* I think I'm understanding why `extractCASAscript.listCASATasks` is showing tasks not included in the module and some not in CASA
+    * at the time of running in `benchmark.__init__` the variable `extractCASAscript.casa_tasks` is just the old list that is stored in the source file so there are discrepencies with the current version of CASA
+    * this is only the case for the first data set run because I update `extractCASAscript.casa_tasks` when I run it that first time so for the following data sets it is identical to the current CASA's task list
+    * it is also the case for each iteration of the first data set (typically) because the `machine` class tries to reuse logs etc. when there are multiple iterations, and the `extractCASAscript` log file is one that is copied between iterations
+    * there is no utility in knowing what the difference is between whatever arbitrary task list is stored in the `extractCASAscript` source file so I've changed `benchmark.__init__` to run `extractCASAscript.listCASATasks` twice and to ignore the output from the first run
+    * ultimately, it is not useful to log the output of the second execution of `extractCASAscript.listCASATasks` but I'll keep it for the possible sake of familiarity/completeness
+* ran the same test as above to see if my changes helped
+     * this was successful
+     * some viewer windows appeared which hasn't happened in a while since I set the `--nogui` and `'Agg'` stuff; maybe because it's 4.4.0? >:(
