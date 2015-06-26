@@ -74,6 +74,7 @@
 1. **[done]**get to the bottom of the listCASATasks stuff where it prints out the modules that are not in the script but are in the running version of CASA (does it matter that the script internal variable does not match the running CASA tasklist since I automatically update the internal variable? maybe update extractCASAscript.listCASATasks so that check can be ignored)
     * I'm also noticing that it only does that for the first data set if there are multiple data sets run in a single benchmark
     * see translate log entry from 2015-06-23 for explanation for what was wrong and how it was fixed
+1. make sure private methods begin with two underscore, not just one
 1. check that I'm happy with the attribute/parameter list orders
 1. make sure all methods print/write diagnostic messages that it makes sense for
     * benchmark.useOtherBmarkScripts and benchmark.emptyCurrentRedDir should probably have some
